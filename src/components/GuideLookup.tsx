@@ -1,9 +1,10 @@
 "use client";
 import React, { useState } from "react";
 import { GuidePanel } from "./GuidePanel";
+import { ResearchLayers, type GuideResearchData } from "./ResearchLayers";
 import type { GuideAnalysis } from "@/lib/guide";
 export function GuideLookup() {
-  const [q, setQ] = useState("GALP.LS"); const [data, setData] = useState<{ symbol: string; name: string; price: number; currency: string; candles: number; candleSource: string; guide: GuideAnalysis } | null>(null);
+  const [q, setQ] = useState("GALP.LS"); const [data, setData] = useState<{ symbol: string; name: string; price: number; currency: string; candles: number; candleSource: string; guide: GuideAnalysis; research: GuideResearchData } | null>(null);
   const [busy, setBusy] = useState(false); const [err, setErr] = useState<string | null>(null);
   const run = async (s = q) => { setBusy(true); setErr(null); try { const r = await fetch(`/api/guide/${encodeURIComponent(s.trim().toUpperCase())}`); const j = await r.json(); if (!r.ok) throw new Error(j.error); setData(j); } catch (e: any) { setErr(e.message); } finally { setBusy(false); } };
   return (
@@ -15,7 +16,7 @@ export function GuideLookup() {
         <div className="mt-2 flex flex-wrap gap-1.5">{["GALP.LS", "EDP.LS", "BCP.LS", "JMT.LS", "NOS.LS", "ITX.MC", "SGO.PA", "REP.MC", "SAP.DE", "ASML.AS"].map(s => <button key={s} onClick={() => { setQ(s); run(s); }} className="rounded-lg border border-slate-800 bg-slate-950 px-2 py-1 font-mono text-[11px] text-slate-300 hover:bg-slate-800">{s}</button>)}</div>
         {err && <div className="mt-3 rounded-xl border border-rose-800 bg-rose-950/40 p-3 text-xs text-rose-200">{err}</div>}
       </div>
-      {data && <><div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 text-sm text-slate-200"><strong className="text-white">{data.name}</strong> ({data.symbol}) · {data.price} {data.currency} · {data.candles} velas ({data.candleSource})</div><GuidePanel g={data.guide} symbol={data.symbol} currency={data.currency} /></>}
+      {data && <><div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-4 text-sm text-slate-200"><strong className="text-white">{data.name}</strong> ({data.symbol}) · {data.price} {data.currency} · {data.candles} velas ({data.candleSource})</div><ResearchLayers data={data.research} symbol={data.symbol} source={data.candleSource} /><GuidePanel g={data.guide} symbol={data.symbol} currency={data.currency} /></>}
     </div>
   );
 }
