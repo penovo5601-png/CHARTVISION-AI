@@ -188,7 +188,7 @@ export function StandaloneChartAnalyzer() {
           <div className="mt-4 rounded-2xl bg-slate-950 p-4 border border-slate-800 space-y-2">
             <div className="flex items-center justify-between text-xs text-slate-400">
               <span>Chave de API OpenAI (Opcional - caso queiras usar GPT-4o Vision próprio):</span>
-              <span className="text-emerald-400">Sem chave? O motor algorítmico interno funciona a 100%!</span>
+              <span className="text-emerald-400">Sem chave? O leitor de píxeis tenta interpretar o gráfico; se falhar, devolve INDEFINIDO.</span>
             </div>
             <input
               type="password"
@@ -199,6 +199,10 @@ export function StandaloneChartAnalyzer() {
             />
           </div>
         )}
+      </div>
+
+      <div className="rounded-2xl border border-amber-800/50 bg-amber-950/20 p-4 text-xs leading-relaxed text-amber-100">
+        Uma imagem não contém obrigatoriamente escala, ticker, datas ou indicadores verificáveis. Uma leitura de píxeis não é equivalente a dados OHLC da bolsa. Sem dados suficientes, devolvemos INDEFINIDO — nunca inventamos cotações, preços de entrada ou uma recomendação de Goldman Sachs/J.P. Morgan. Confirma o símbolo em <a className="underline" href="/guia">Método do Guia</a> antes de tomar decisões.
       </div>
 
       {/* Main Upload & Preview Section */}
@@ -314,7 +318,7 @@ export function StandaloneChartAnalyzer() {
           {/* Quick Demo Sample Charts */}
           <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
             <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-2.5">
-              Experimentar Instantaneamente com Gráficos Reais:
+              Exemplos ilustrativos (desenhos SVG; não são dados reais):
             </span>
             <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
               {SAMPLE_CHARTS.map((sample) => (
@@ -338,7 +342,7 @@ export function StandaloneChartAnalyzer() {
               {/* Verdict Card */}
               <div
                 className={`rounded-3xl border p-6 shadow-2xl ${
-                  analysisResult.verdict === "SOBE"
+                  analysisResult.verdict === "NEUTRO" ? "bg-gradient-to-br from-amber-950 via-slate-900 to-slate-950 border-amber-500/50" : analysisResult.verdict === "SOBE"
                     ? "bg-gradient-to-br from-emerald-950 via-slate-900 to-slate-950 border-emerald-500/50"
                     : "bg-gradient-to-br from-rose-950 via-slate-900 to-slate-950 border-rose-500/50"
                 }`}
@@ -355,7 +359,7 @@ export function StandaloneChartAnalyzer() {
                           analysisResult.verdict === "SOBE" ? "text-emerald-400" : "text-rose-400"
                         }`}
                       >
-                        {analysisResult.verdict === "SOBE" ? "▲ SOBE!" : "▼ DESCE!"}
+                        {analysisResult.verdict === "NEUTRO" ? "⚖️ INDEFINIDO" : analysisResult.verdict === "SOBE" ? "▲ SOBE!" : "▼ DESCE!"}
                       </span>
                     </div>
                   </div>
