@@ -9,7 +9,7 @@ export function SiteNav({ active }: { active: "foto" | "carteiras" | "guia" }) {
         <nav className="flex flex-wrap gap-1.5">
           <Link href="/" className={cls("foto")}><Camera className="h-4 w-4" /> Foto do gráfico</Link>
           <Link href="/guia" className={cls("guia")}><BookOpen className="h-4 w-4" /> Método do Guia</Link>
-          <Link href="/carteiras" className={cls("carteiras")}><Briefcase className="h-4 w-4" /> Carteira Tática +6%</Link>
+          <Link href="/carteiras" className={cls("carteiras")}><Briefcase className="h-4 w-4" /> Revisão tática + auditoria</Link>
         </nav>
       </div>
     </header>
